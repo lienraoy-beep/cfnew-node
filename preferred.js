@@ -56,6 +56,7 @@ function isCatalog(v) {
     && v.defaultIpv4.every((r) => net.isIP(r.ip) === 4) && v.defaultIpv6.every((r) => net.isIP(r.ip) === 6);
 }
 function loadCatalog() {
+  return catalog;
   if (refreshing) return refreshing;
   if (Date.now() < nextRead) return Promise.resolve(catalog);
   refreshing = (async () => {
